@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missy Predicament — Communication Coaching</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #1a1714;
+      --mid:    #5a5450;
+      --light:  #9a9290;
+      --rule:   #e8e2da;
+      --bg:     #faf8f5;
+      --warm:   #f2ede6;
+      --accent: #7c5c3a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Nav ───────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 20px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    nav.scrolled { border-color: var(--rule); }
+
+    .nav-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── Hero ──────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 48px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-inner {
+      max-width: 680px;
+    }
+
+    .hero-label {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 5.2rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 32px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-body {
+      font-size: 1.05rem;
+      color: var(--mid);
+      max-width: 520px;
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 14px 36px;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--accent); }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 14px 36px;
+      border: 1px solid var(--rule);
+      color: var(--mid);
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      margin-left: 16px;
+    }
+
+    .btn-outline:hover { border-color: var(--ink); color: var(--ink); }
+
+    /* ── Sections ──────────────────────────────────────────────── */
+    section {
+      padding: 100px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    h2 em { font-style: italic; }
+
+    .rule { width: 48px; height: 1px; background: var(--accent); margin: 32px 0; }
+
+    /* ── About ─────────────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--mid);
+      margin-bottom: 1.2em;
+      line-height: 1.85;
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      padding-top: 8px;
+    }
+
+    .stat {
+      border-left: 2px solid var(--accent);
+      padding-left: 24px;
+    }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--mid);
+      line-height: 1.5;
+    }
+
+    /* ── Services ──────────────────────────────────────────────── */
+    .services-bg {
+      background: var(--warm);
+    }
+
+    .services-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 100px 48px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      margin-top: 56px;
+    }
+
+    .service-card {
+      padding: 36px;
+      background: var(--bg);
+      border-top: 2px solid var(--accent);
+    }
+
+    .service-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      color: var(--light);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .service-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .service-desc {
+      font-size: 0.88rem;
+      color: var(--mid);
+      line-height: 1.8;
+    }
+
+    /* ── Approach ──────────────────────────────────────────────── */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .approach-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--rule);
+      flex-shrink: 0;
+      line-height: 1;
+      padding-top: 2px;
+    }
+
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .step-body {
+      font-size: 0.88rem;
+      color: var(--mid);
+      line-height: 1.8;
+    }
+
+    /* ── Quote ─────────────────────────────────────────────────── */
+    .quote-section {
+      background: var(--ink);
+      padding: 80px 48px;
+      text-align: center;
+    }
+
+    .quote-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--bg);
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+
+    cite {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--light);
+      font-style: normal;
+    }
+
+    /* ── Contact ───────────────────────────────────────────────── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    .form-field input,
+    .form-field textarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      padding: 10px 0;
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 0.97rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus { border-color: var(--ink); }
+
+    .form-field textarea { min-height: 100px; resize: vertical; line-height: 1.6; }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: #c8c0b4; }
+
+    .contact-info p {
+      color: var(--mid);
+      margin-bottom: 1.2em;
+      line-height: 1.85;
+    }
+
+    .contact-detail {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-detail a {
+      font-size: 0.88rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    .contact-detail a:hover { color: var(--ink); }
+
+    /* ── Footer ────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--mid);
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--light);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 18px 24px; }
+      .nav-links { display: none; }
+      .hero, section { padding: 80px 24px; }
+      .services-inner { padding: 80px 24px; }
+      .about-grid,
+      .contact-grid,
+      .approach-grid { grid-template-columns: 1fr; gap: 48px; }
+      .services-grid { grid-template-columns: 1fr; gap: 24px; }
+      .quote-section { padding: 60px 24px; }
+      footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+      .btn-outline { margin-left: 0; margin-top: 12px; display: block; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Nav -->
+  <nav id="nav">
+    <a href="#" class="nav-name">Missy Predicament</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-inner">
+      <span class="hero-label">Communication Coaching</span>
+      <h1>Find your voice.<br><em>Own the room.</em></h1>
+      <p class="hero-body">
+        Whether you are presenting to a board, leading a difficult conversation, or simply trying to be heard, how you communicate shapes everything. I help driven professionals speak with clarity, confidence, and genuine presence.
+      </p>
+      <a href="#contact" class="btn-primary">Work with me</a>
+      <a href="#about" class="btn-outline">Learn more</a>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <span class="section-label">About</span>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2>Where performance meets <em>professional life</em></h2>
+        <div class="rule"></div>
+        <p>
+          I am Missy Predicament — a communication coach with an unusual combination of backgrounds that turns out to be exactly the right one. I spent nine years inside a major global tech company, navigating the specific pressures of fast-moving, high-stakes environments where communication failures are costly and confidence is everything.
+        </p>
+        <p>
+          Before that, I trained in theatre. I learned how storytelling works, how a body in space communicates before a word is spoken, and how presence is not a gift you are born with — it is a skill you build.
+        </p>
+        <p>
+          I bring both worlds together. My clients get practical tools rooted in real corporate experience, delivered with the rigour and creativity of a performer who understands how human beings actually receive and process what you say.
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-number">9</div>
+          <div class="stat-label">Years embedded inside a major global technology company, working with leaders at every level</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Years of theatre training — the original school for presence, voice, and human connection</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">1</div>
+          <div class="stat-label">Belief: that every person has a compelling voice inside them. My job is to help you find it</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <div class="services-bg" id="services">
+    <div class="services-inner">
+      <span class="section-label">Services</span>
+      <h2>What we work on <em>together</em></h2>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <span class="service-number">01</span>
+          <div class="service-title">Executive Presence</div>
+          <p class="service-desc">
+            Command attention without demanding it. We work on how you enter a room, hold it, and leave people with a clear sense of who you are and why it matters.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <span class="service-number">02</span>
+          <div class="service-title">High-Stakes Presentations</div>
+          <p class="service-desc">
+            From board briefings to all-hands meetings to conference keynotes. Structure, delivery, nerves, and the kind of storytelling that makes complex ideas land.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <span class="service-number">03</span>
+          <div class="service-title">Voice and Delivery</div>
+          <p class="service-desc">
+            Pace, tone, breath, and silence. The technical toolkit drawn from theatre training, applied to the environments where you actually work.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <span class="service-number">04</span>
+          <div class="service-title">Difficult Conversations</div>
+          <p class="service-desc">
+            Feedback, conflict, negotiation, the conversations that keep people up at night. Learn to stay clear and direct without losing the relationship.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <span class="service-number">05</span>
+          <div class="service-title">Storytelling for Leaders</div>
+          <p class="service-desc">
+            Data and logic rarely change minds on their own. Learn to build narratives that move people, drawn from real experience in tech where story is often the difference between yes and no.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <span class="service-number">06</span>
+          <div class="service-title">1:1 Coaching Programme</div>
+          <p class="service-desc">
+            A structured, private engagement built around your specific goals. Six sessions over six weeks, with real practice, honest feedback, and lasting change.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Approach -->
+  <section id="approach">
+    <span class="section-label">Approach</span>
+    <div class="approach-grid">
+      <div>
+        <h2>How the work <em>actually happens</em></h2>
+        <div class="rule"></div>
+        <p style="color: var(--mid); line-height: 1.85; font-size: 0.95rem;">
+          Coaching with me is direct, warm, and practical. I do not deal in vague affirmations. I deal in observable behaviour, honest feedback, and the specific techniques that create real change — fast.
+        </p>
+      </div>
+      <div class="approach-steps">
+        <div class="step">
+          <span class="step-num">01</span>
+          <div>
+            <div class="step-title">We start with where you are</div>
+            <p class="step-body">An honest conversation about what is working, what is not, and what you actually want to change. No judgement, no jargon.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <div>
+            <div class="step-title">We identify the specific patterns</div>
+            <p class="step-body">Most communication problems have a root. We find it — whether that is habit, belief, physical tension, structure, or something else entirely.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <div>
+            <div class="step-title">We practise, not just discuss</div>
+            <p class="step-body">Theatre taught me that insight without rehearsal does not stick. Every session involves real practice, recorded feedback, and concrete tools to take away.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">04</span>
+          <div>
+            <div class="step-title">You leave different</div>
+            <p class="step-body">The goal is not to make you sound more like someone else. It is to make you sound more fully like yourself — clearer, more confident, and more compelling.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <div class="quote-section">
+    <div class="quote-inner">
+      <blockquote>
+        "The most powerful thing you can do in any room is speak as though you belong there — because you do."
+      </blockquote>
+      <cite>Missy Predicament</cite>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <section id="contact">
+    <span class="section-label">Contact</span>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Let's start a <em>conversation</em></h2>
+        <div class="rule"></div>
+        <p>
+          Every engagement begins with a free thirty-minute call. No obligation, no pitch — just an honest conversation about where you are and whether I can help.
+        </p>
+        <p>
+          I work with individuals and teams, in person and online, across time zones.
+        </p>
+        <div class="contact-detail">
+          <a href="mailto:coaching@missypredicament.com">coaching@missypredicament.com</a>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-field">
+          <label for="c-name">Your name</label>
+          <input type="text" id="c-name" placeholder="How shall I address you?" required>
+        </div>
+        <div class="form-field">
+          <label for="c-email">Email</label>
+          <input type="email" id="c-email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-field">
+          <label for="c-message">What would you like to work on?</label>
+          <textarea id="c-message" placeholder="Tell me what's going on..." required></textarea>
+        </div>
+        <div>
+          <button type="submit" class="btn-primary" id="c-btn">Send</button>
+          <p id="c-confirm" style="display:none; margin-top:16px; font-size:0.88rem; color: var(--accent);">
+            Thank you. I will be in touch shortly.
+          </p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <span class="footer-name">Missy Predicament</span>
+    <span class="footer-copy">Communication Coaching &nbsp;·&nbsp; All rights reserved</span>
+  </footer>
+
+  <script>
+    // Scrolled nav border
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Contact form — swap for real endpoint when ready
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('c-btn').style.display = 'none';
+      document.getElementById('c-confirm').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
