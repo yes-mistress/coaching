@@ -654,22 +654,19 @@
         <p>
           I work with individuals and teams, in person and online, across time zones.
         </p>
-        <div class="contact-detail">
-          <a href="mailto:coaching@missypredicament.com">coaching@missypredicament.com</a>
-        </div>
       </div>
-      <form class="contact-form" onsubmit="handleSubmit(event)">
+      <form class="contact-form" id="contact-form">
         <div class="form-field">
           <label for="c-name">Your name</label>
-          <input type="text" id="c-name" placeholder="How shall I address you?" required>
+          <input type="text" id="c-name" name="name" placeholder="How shall I address you?" required>
         </div>
         <div class="form-field">
           <label for="c-email">Email</label>
-          <input type="email" id="c-email" placeholder="your@email.com" required>
+          <input type="email" id="c-email" name="email" placeholder="your@email.com" required>
         </div>
         <div class="form-field">
           <label for="c-message">What would you like to work on?</label>
-          <textarea id="c-message" placeholder="Tell me what's going on..." required></textarea>
+          <textarea id="c-message" name="message" placeholder="Tell me what's going on..." required></textarea>
         </div>
         <div>
           <button type="submit" class="btn-primary" id="c-btn">Send</button>
@@ -694,12 +691,37 @@
       nav.classList.toggle('scrolled', window.scrollY > 40);
     });
 
-    // Contact form — swap for real endpoint when ready
-    function handleSubmit(e) {
+    // Contact form — submits to Formspree, which emails mistresspredicament@gmail.com
+    // SETUP: go to https://formspree.io, sign in with mistresspredicament@gmail.com,
+    // create a form, and replace FORMSPREE_ID below with your form ID (e.g. xyzabc12)
+    const FORMSPREE_ID = 'FORMSPREE_ID';
+
+    document.getElementById('contact-form').addEventListener('submit', async function(e) {
       e.preventDefault();
-      document.getElementById('c-btn').style.display = 'none';
-      document.getElementById('c-confirm').style.display = 'block';
-    }
+      const btn = document.getElementById('c-btn');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(this),
+        });
+        if (res.ok) {
+          btn.style.display = 'none';
+          document.getElementById('c-confirm').style.display = 'block';
+        } else {
+          btn.textContent = 'Send';
+          btn.disabled = false;
+          alert('Something went wrong. Please try again.');
+        }
+      } catch {
+        btn.textContent = 'Send';
+        btn.disabled = false;
+        alert('Something went wrong. Please try again.');
+      }
+    });
   </script>
 
 </body>
